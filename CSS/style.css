@@ -1,0 +1,429 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Fredoka", sans-serif;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background-color: white;
+}
+
+.logo img {
+    width: 75px;
+    height: 75px;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    width: 100%;
+    height: auto;
+    padding: 15px 20px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2);
+}
+
+.main-menu ul {
+    list-style: none;
+    text-decoration: none;
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.main-menu a {
+    text-decoration: none;
+    font-size: 18px;
+    color: rgb(49, 47, 47);
+    padding: 12px 14px;
+    display: inline-block;
+    position: relative;
+}
+
+.main-menu a::after {
+    content: "";
+    position: absolute;
+    bottom: 0px;
+    left: 0;
+    width: 0px;
+    transform: translateX(-50%);
+    height: 2px;
+    background-color: #0057ff;
+    transition: width 0.5s ease; /*left 0.3s ease-out; not needed since we dont want to start from center*/
+    /* Remove the unnecessary transform */
+    transform: none;
+    border-radius: 1px;
+}
+
+.main-menu a:hover::after {
+    width: 100%;
+    left: 0;
+}
+
+.main-menu a:hover {
+    color: #0057ff;
+}
+
+/* enquiry button style */
+#enquiry-button {
+    display: inline-block;
+    background-color: #0057ff;
+    color: white;
+    padding: 12px 14px;
+    border-radius: 5px;
+    transition: transform 0.2s;
+}
+
+#enquiry-button:hover {
+    transform: scale(1.05);
+}
+
+/* banner section */
+.highlight {
+    color: #0057ff;
+}
+
+.banner-container {
+    width: 100%;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 50% 50%;
+    gap: 20px;
+    /* align-items: center; */
+    justify-items: center;
+}
+
+.banner-left,
+.banner-right {
+    width: 70%;
+    padding: 15px;
+    /* border: 1px solid #ccc; */
+    /* background-color: #f9f9f9; */
+}
+
+.banner-img {
+    width: 80%;
+    margin: 0 auto;
+    /* height: 50%; */
+}
+
+.banner-left h2 {
+    /* width: 55%;   */
+    font-size: 36px;
+    font-weight: 500;
+    margin: 15px;
+}
+
+.counts {
+    display: grid;
+    grid-template-columns: 100px 100px 115px;
+    margin: 40px;
+}
+
+.count-items {
+    border-right: 1px solid grey;
+    padding: 10px 12px;
+    text-align: center;
+    opacity: 1;
+}
+
+.bolder {
+    font-weight: 600;
+}
+
+.getstart-div {
+    display: block;
+    align-items: left;
+}
+
+#getstarted-btn {
+    background-color: #0057ff;
+    color: white;
+    padding: 12px;
+    text-decoration: none;
+    width: 110px;
+    margin: 0 auto;
+    border-radius: 5px;
+}
+
+/* why best section */
+/* Main Section Container */
+.whybest {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    background: #fff;
+    padding: 40px;
+    /* border-radius: 12px; */
+    /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); */
+    align-items: center;
+    gap: 50px;
+}
+
+/* Left Content (Image) */
+.left-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.person-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    /* To simulate the complex background shape, we'll use a circular clip-path 
+               and a large container shadow/gradient, but the actual background 
+               shape shown in the image is complex and requires SVG or a background image */
+    /* clip-path: circle(50% at 50% 50%); */
+    object-fit: cover;
+    /* Using a large placeholder image URL */
+    /* min-width: 270px;  */
+    /* min-height: 400px; */
+    /* box-shadow: 0 0 0 10px rgba(100, 200, 255, 0.2), 0 0 0 30px rgba(0, 255, 128, 0.1); */
+}
+
+/* Right Content (Features) */
+.right-content {
+    flex: 1;
+}
+
+.main-heading {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #333;
+    line-height: 1.2;
+    margin-bottom: 30px;
+}
+
+.main-heading strong {
+    color: #007bff; /* Blue text for "Best" */
+    font-weight: 700;
+}
+
+/* Feature List Styling */
+.feature-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.feature-icon {
+    font-size: 1.2rem;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: #e9f5ff; /* Light blue background for icon */
+    color: #007bff; /* Icon color */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-right: 15px;
+    box-shadow: 0 4px 10px rgba(0, 123, 255, 0.1);
+}
+
+/* Specific Icon Colors (Optional, to match the original image's look) */
+.feature-item:nth-child(2) .feature-icon {
+    background-color: #fff9e6;
+    color: #ffc107;
+} /* Yellow/Gold */
+.feature-item:nth-child(3) .feature-icon {
+    background-color: #e6f7f2;
+    color: #17a2b8;
+} /* Teal */
+.feature-item:nth-child(4) .feature-icon {
+    background-color: #fce7f5;
+    color: #e83e8c;
+} /* Pink */
+.feature-item:nth-child(5) .feature-icon {
+    background-color: #e3f0ff;
+    color: #007bff;
+} /* Blue */
+.feature-item:nth-child(6) .feature-icon {
+    background-color: #f7e6ff;
+    color: #6f42c1;
+} /* Purple */
+
+/* our work progess section */
+.ourwork {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 90%;
+    background: #fff;
+    padding: 40px;
+    /* border-radius: 12px; */
+    /* box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); */
+    align-items: center;
+    gap: 50px;
+}
+
+.ourwork h2 {
+    text-align: center;
+    font-size: 32px;
+    font-weight: 500;
+    margin: 15px;
+}
+
+.ourwork p {
+    width: 70%;
+    margin: 0 auto;
+    text-align: justify;
+    font-size: 18px;
+}
+
+.roadmap-div img {
+    width: 100%;
+}
+
+/* footer */
+/* Footer Container */
+.footer {
+    background-color: #0057ff; /* Bright Blue background */
+    color: #ffffff;
+    padding: 50px 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+/* Inner Content Wrapper */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    max-width: 1200px;
+    width: 90%;
+    gap: 40px;
+}
+
+/* Column Styles */
+.footer-col {
+    padding: 0 10px;
+}
+
+/* Logo Column */
+.logo-col {
+    flex: 1.5; /* Takes up more space */
+    min-width: 200px;
+}
+
+.company-logo {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+/* NOTE: Placeholder for the logo image. Replace this URL. */
+.company-logo img {
+    width: 75px;
+    height: 75px;
+    border-radius: 50%;
+    margin-right: 15px;
+    background-color: white; /* To simulate the white background of the logo */
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    line-height: 1.2;
+    font-weight: 600;
+}
+
+.logo-text span {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 500;
+}
+
+/* Quick Links and Contact Details Columns */
+.links-col,
+.contact-col,
+.follow-col {
+    flex: 1;
+    min-width: 180px;
+}
+
+.col-heading {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 25px;
+    text-transform: capitalize;
+}
+
+/* List Styling for Links and Contact */
+.link-list,
+.contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.link-list li,
+.contact-list li {
+    margin-bottom: 15px;
+}
+
+.link-list a,
+.contact-info {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s;
+    display: flex;
+    align-items: flex-start;
+}
+
+.link-list a:hover {
+    color: #ccc;
+}
+
+.contact-icon {
+    margin-right: 10px;
+    font-size: 1.2rem;
+    margin-top: 3px;
+}
+
+/* Follow Us (Social Media) */
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: #ffffff;
+    font-size: 1.5rem;
+    width: 35px;
+    height: 35px;
+    /* border: 2px solid white; */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.social-icons a:hover {
+    background-color: #ffffff;
+    color: #0000ff; /* Icon color changes to blue on hover */
+}
+
+.footer h3 {
+    color: black;
+    font-weight: 500;
+}
